@@ -2,34 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="author" content="Marius Merschformann">
-  <meta name="description" content="Personal website of Marius Merschformann">  
-  <link rel="shortcut icon" href="./icons/favicon.png">
-  <title>Marius Merschformann</title>
-  <link rel="stylesheet" href="./css/normalize.css">
-  <link rel="stylesheet" href="./css/main.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marius Merschformann</title>
+  <meta name="author" content="Marius Merschformann">
+  <meta name="description" content="Marius Merschformann – software engineer & decision scientist, enthusiastic about optimization, planning algorithms and simulation.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://merschformann.com/">
+  <meta property="og:title" content="Marius Merschformann">
+  <meta property="og:description" content="Software engineer & decision scientist. Optimization, planning algorithms & simulation.">
+  <meta property="og:image" content="https://merschformann.com/images/portrait.jpg">
+  <link rel="icon" href="./icons/favicon.png">
+  <link rel="stylesheet" href="./css/site.css">
+  <script type="module" src="./js/floor.js"></script>
 </head>
 <body>
-  <main>
-    <div style="display:block;margin-top:1.33em;align-content:left;">
-      <img style="border-radius:50%;" src="https://www.gravatar.com/avatar/8a2dd4a18af3888f9b94312668b03baf?s=50">
-      <h1 style="display:inline;">Marius Merschformann</h1>
-      <span style="display:inline;font-variant:small-caps;font-weight:bold;">, <br>
-        Optimization & Simulation Enthusiast, Tinkerer, PhD <br>
-        <a href="https://github.com/merschformann"><img src="./icons/github.svg" width="17"/></a> <a href="https://github.com/merschformann">GitHub</a> / <a href="https://www.linkedin.com/in/merschformann"><img src="./icons/linkedin.svg" width="17"/></a> <a href="https://www.linkedin.com/in/merschformann">LinkedIn</a> / <a href="https://discord.gg/YGNWJAC32J"><img src="./icons/discord.svg" width="17"/></a> <a href="https://discord.gg/YGNWJAC32J">Discord</a> / <a href="https://hachyderm.io/@merschformann"><img src="./icons/mastodon.svg" width="17"/></a> <a href="https://hachyderm.io/@merschformann">Mastodon</a>
-      </span>
+  <div class="stage">
+    <canvas id="floor" aria-hidden="true"></canvas>
+
+    <main class="card">
+      <header class="intro">
+        <img class="portrait" src="./images/portrait.jpg" width="160" height="160" alt="Marius Merschformann">
+        <div>
+          <h1>Marius Merschformann</h1>
+          <p class="tagline">Optimization &amp; simulation enthusiast · Tinkerer · PhD</p>
+        </div>
+      </header>
+
+      <p>Hi there! 👋</p>
+      <p>
+        My name is Marius. I'm a software engineer &amp; decision scientist (a bit of both).
+        I'm especially enthusiastic about optimization/planning algorithms &amp; simulation.
+        Apart from that, I enjoy longboarding, FPV drone flying, occasional soldering, 3D printing and such things.
+        Also, I find the concept of percent somewhat redundant.
+      </p>
+
+      <h2>Things I've built</h2>
+      <ul class="projects">
+        <li>
+          <a href="https://github.com/merschformann/RAWSim-O">RAWSim-O</a>
+          <span>Robotic mobile fulfillment simulation (my PhD project)</span>
+        </li>
+        <li>
+          <a href="https://github.com/merschformann/sardine-can">sardine-can</a>
+          <span>Humble 3D knapsack / bin packing solver</span>
+        </li>
+        <li>
+          <a href="https://github.com/merschformann/gotz">gotz</a>
+          <span>Timezone info right in your terminal</span>
+        </li>
+        <li>
+          <a href="https://github.com/merschformann/brickmos">brickmos</a>
+          <span>Simple brick mosaic generator</span>
+        </li>
+        <li>
+          <a href="https://github.com/merschformann/exvis">exvis</a>
+          <span>Graph visualization of MIP models</span>
+        </li>
+      </ul>
+
+      <nav class="links" aria-label="Elsewhere">
+        <a href="https://github.com/merschformann"><span class="icon" style="--icon: url(/icons/github-mono.svg)"></span>GitHub</a>
+        <a href="https://www.linkedin.com/in/merschformann"><span class="icon" style="--icon: url(/icons/linkedin-mono.svg)"></span>LinkedIn</a>
+        <a href="https://hachyderm.io/@merschformann" rel="me"><span class="icon" style="--icon: url(/icons/mastodon-mono.svg)"></span>Mastodon</a>
+        <a href="https://discord.gg/YGNWJAC32J"><span class="icon" style="--icon: url(/icons/discord-mono.svg)"></span>Discord</a>
+      </nav>
+
+      <p class="bots-note">
+        <span aria-hidden="true">🤖</span>
+        The robots around this card plan collision-free routes in real time, in the spirit of RAWSim-O:
+        space-time A* over continuous-time reservations, with acceleration, braking and turning on the spot.
+        <strong>Click or tap the floor</strong> to send one somewhere.
+      </p>
+
+      <p class="signoff">I hope you have a great day! 🤗</p>
+    </main>
+
+    <div class="floor-controls" role="group" aria-label="Robot floor">
+      <span id="floor-stats" class="stats" aria-live="off"></span>
+      <button id="btn-pause" type="button" title="Pause / play the robots">
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>
+        <span class="label">Pause</span>
+      </button>
+      <button id="btn-paths" type="button" title="Show planned paths">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h4v-6h4v-5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2.4"/><circle cx="13.5" cy="2.5" r="1.6"/></svg>
+        <span class="label">Paths</span>
+      </button>
+      <button id="btn-shuffle" type="button" title="Generate a new floor">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="label">New floor</span>
+      </button>
     </div>
-    <div id="headshot"><img src="./images/beach.jpg"></div>
-    <p>
-      Hi there! &#128075;
-    </p>
-    <p>
-      My name is Marius Merschformann. I'm a software engineer & decision scientist (a bit of both). I'm specifically enthusiastic about optimization/planning algorithms & simulation. Apart from that, I enjoy longboarding, FPV drone flying, occasional soldering, 3D printing and such things. Also, I find the concept of percent somewhat redundant.
-    </p>
-    <p>
-      I hope you have a great day! 🤗
-    </p>
-  </main>
+  </div>
 </body>
 </html>
